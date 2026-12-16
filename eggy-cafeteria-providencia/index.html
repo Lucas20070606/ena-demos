@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demo · Cafetería</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --c1: #6b3e26; --c2: #f6efe6; --c3: #d9a441; --ink: #2a1b12;
+          --f-tit: Fraunces, Georgia, serif; --f-txt: Inter, system-ui, sans-serif; --f-item: var(--f-tit);
+          --hero-fondo: #111; --hero-texto: #fff; }
+  body { font-family: var(--f-txt); background: var(--c2); color: var(--ink); }
+  .serif { font-family: var(--f-tit); }
+  .item-nom { font-family: var(--f-item); }
+  /* Marca del negocio (opcional, ver NEGOCIO.marca) */
+  .mayus .serif { text-transform: uppercase; letter-spacing: .01em; }
+  .recto .rounded-full, .recto .rounded-2xl, .recto .rounded-lg { border-radius: 0 !important; }
+  .hero-color { height: auto !important; min-height: 0 !important; max-height: none !important; padding: 4.5rem 0 1rem; background: var(--hero-fondo); align-items: center !important; }
+  .hero-color .hero-inner { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 768px) { .hero-color .hero-inner { grid-template-columns: 1.15fr .85fr; } }
+  .hero-color .hero-txt, .hero-color .hero-txt p { color: var(--hero-texto) !important; }
+  .hero-color .btn-1 { background: var(--c1); color: #fff; }
+  .hero-color .btn-2 { border-color: var(--hero-texto); }
+  .hero-color #hero-card { display: block; }
+  .bg-c1 { background: var(--c1); } .text-c1 { color: var(--c1); } .border-c1 { border-color: var(--c1); }
+  .bg-c3 { background: var(--c3); } .text-c3 { color: var(--c3); }
+  .tab[aria-selected="true"] { background: var(--c1); color: #fff; }
+  .dots { flex: 1; border-bottom: 2px dotted rgba(107,62,38,.25); margin: 0 .5rem .35rem; }
+</style>
+</head>
+<body>
+<!-- BANNER OBLIGATORIO: no quitar (lo valida publicar_demo.py) -->
+<div id="ena-demo-banner" class="text-xs sm:text-sm text-center py-2 px-3 bg-black text-white">
+  Demo de propuesta creada por <b>ENA Project</b> para <span data-f="nombre"></span> · No es el sitio oficial ·
+  <a href="./propuesta/index.html" class="underline font-semibold">Ver propuesta →</a>
+</div>
+
+<header class="sticky top-0 z-30 bg-white/80 backdrop-blur border-b border-black/5">
+  <nav class="max-w-6xl mx-auto flex items-center justify-between px-5 py-3">
+    <a href="#" id="wordmark" class="serif text-xl font-bold text-c1" data-f="nombre"></a>
+    <div class="hidden sm:flex gap-6 text-sm font-medium">
+      <a href="#carta">Carta</a><a href="#pedidos">Pedidos</a><a href="#visitanos">Visítanos</a>
+    </div>
+    <a data-wa="Hola! Quería hacer una consulta 🙂" class="bg-c1 text-white text-sm font-semibold px-4 py-2 rounded-full">Escríbenos</a>
+  </nav>
+</header>
+
+<section id="hero" class="relative h-[78vh] min-h-[520px] max-h-[780px] flex items-end overflow-hidden">
+  <div id="hero-foto" class="absolute inset-0 bg-cover bg-center" data-bg="hero_img"></div>
+  <div id="hero-grad" class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+  <div id="hero-patron" class="absolute inset-0 hidden"></div>
+  <div class="hero-inner relative max-w-6xl mx-auto w-full px-5 pb-16 text-white">
+    <div class="hero-txt">
+      <p id="hero-kicker" class="uppercase tracking-[.25em] text-xs mb-3 text-c3" data-f="comuna"></p>
+      <h1 class="serif text-5xl sm:text-7xl font-bold leading-[1.05] max-w-3xl" data-f="slogan"></h1>
+      <p class="mt-5 max-w-xl text-white/85 text-lg" data-f="descripcion"></p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#carta" class="btn-1 bg-c3 text-black font-semibold px-6 py-3 rounded-full">Ver la carta</a>
+        <a href="#pedidos" id="cta-pedidos" class="btn-2 border border-white/60 px-6 py-3 rounded-full">Encargar torta / catering</a>
+      </div>
+    </div>
+    <figure id="hero-card" class="hidden">
+      <div class="rounded-2xl overflow-hidden shadow-2xl border-4 border-[var(--hero-texto)] aspect-[4/5] bg-cover bg-center" data-bg="hero_img"></div>
+      <figcaption class="text-[11px] mt-2 opacity-60 text-[var(--hero-texto)]">Imagen referencial</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="carta" class="max-w-4xl mx-auto px-5 py-20">
+  <h2 class="serif text-4xl font-bold text-c1 text-center">Nuestra carta</h2>
+  <p class="text-center text-black/60 mt-2">Siempre actualizada, sin buscar entre historias.</p>
+  <div id="tabs" class="flex flex-wrap justify-center gap-2 mt-8" role="tablist"></div>
+  <div id="carta-items" class="mt-10 grid sm:grid-cols-2 gap-x-12 gap-y-6"></div>
+  <p id="nota-carta" class="text-center text-xs text-black/45 mt-10"></p>
+</section>
+
+<section id="agenda-sec" class="hidden max-w-6xl mx-auto px-5 pb-20">
+  <h2 id="agenda-titulo" class="serif text-4xl font-bold text-c1 text-center">Pasa en el local</h2>
+  <p id="agenda-sub" class="text-center text-black/60 mt-2"></p>
+  <div id="agenda" class="grid md:grid-cols-3 gap-5 mt-10"></div>
+</section>
+
+<section id="pedidos" class="bg-c1 text-white">
+  <div class="max-w-6xl mx-auto px-5 py-20 grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <h2 id="ped-titulo" class="serif text-4xl font-bold">Encarga tu pedido en 1 minuto</h2>
+      <p id="ped-texto" class="mt-4 text-white/80">Tortas, cajas de regalo y catering para tu oficina o celebración. Llena el formulario y te llega directo a nuestro WhatsApp, con todo ordenado.</p>
+      <ul id="ped-bullets" class="mt-6 space-y-2 text-white/90 text-sm">
+        <li>✓ Sin perderse entre mensajes</li><li>✓ Confirmación rápida</li><li>✓ Retiro en tienda o despacho</li>
+      </ul>
+      <a id="ped-externo" target="_blank" class="hidden mt-6 text-sm underline text-white/80"></a>
+    </div>
+    <form id="form-pedido" class="bg-white text-black rounded-2xl p-6 space-y-3 shadow-xl">
+      <input name="Nombre" required placeholder="Tu nombre" class="w-full border rounded-lg px-4 py-3">
+      <select name="Pedido" id="ped-opciones" class="w-full border rounded-lg px-4 py-3">
+        <option>Torta</option><option>Catering / coffee break</option><option>Caja de regalo</option><option>Otro</option>
+      </select>
+      <input name="Para el día" id="ped-fecha" type="date" class="w-full border rounded-lg px-4 py-3">
+      <input name="Hora de retiro" id="ped-hora" type="time" class="w-full border rounded-lg px-4 py-3 hidden" disabled>
+      <input name="Personas" id="ped-personas" type="number" min="1" placeholder="¿Para cuántas personas?" class="w-full border rounded-lg px-4 py-3">
+      <textarea name="Detalle" id="ped-detalle" rows="3" placeholder="Sabor, mensaje, alergias…" class="w-full border rounded-lg px-4 py-3"></textarea>
+      <button id="ped-boton" class="w-full bg-c1 text-white font-semibold py-3 rounded-lg">Enviar pedido por WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<section id="resenas-sec" class="max-w-6xl mx-auto px-5 py-20">
+  <h2 class="serif text-4xl font-bold text-c1 text-center">Lo que dicen nuestros clientes</h2>
+  <div id="resenas" class="grid md:grid-cols-3 gap-6 mt-10"></div>
+</section>
+
+<section id="visitanos" class="max-w-6xl mx-auto px-5 pt-20 pb-20 grid md:grid-cols-2 gap-10">
+  <div>
+    <h2 class="serif text-4xl font-bold text-c1">Visítanos</h2>
+    <p class="mt-4 text-lg" data-f="direccion"></p>
+    <table id="horario" class="mt-6 text-sm w-full max-w-sm"></table>
+    <div class="mt-6 flex gap-3">
+      <a data-wa="Hola! 🙂" data-canal class="bg-c1 text-white px-5 py-3 rounded-full font-semibold">WhatsApp</a>
+      <a data-href="instagram" target="_blank" class="border border-c1 text-c1 px-5 py-3 rounded-full font-semibold">Instagram</a>
+    </div>
+  </div>
+  <iframe id="mapa" class="w-full h-80 rounded-2xl border-0" loading="lazy"></iframe>
+</section>
+
+<footer class="border-t border-black/10 py-8 text-center text-xs text-black/50 px-5">
+  <p>© <span data-f="nombre"></span> · <span data-f="comuna"></span></p>
+  <p class="mt-1">Imágenes referenciales. Demo de propuesta diseñada por ENA Project.</p>
+</footer>
+
+<a data-wa="Hola! Quería hacer una consulta 🙂" aria-label="WhatsApp"
+   class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[#25D366] shadow-lg grid place-items-center">
+  <svg viewBox="0 0 24 24" class="w-7 h-7 fill-white"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.7-.4zM12 2a10 10 0 0 0-8.6 15l-1.4 5 5.2-1.4A10 10 0 1 0 12 2z"/></svg>
+</a>
+
+<script>
+const NEGOCIO = {
+  "nombre": "Eggy Cafetería",
+  "slogan": "Sólo huevos.",
+  "descripcion": "Más de 10 preparaciones de huevo en Almirante Pastene, a pasos del Metro Manuel Montt. Pet friendly, wifi y música guena.",
+  "comuna": "Providencia",
+  "direccion": "Almirante Pastene 31, local 48, Providencia",
+  "maps_query": "Almirante Pastene 31, Providencia, Santiago, Chile",
+  "whatsapp": "",
+  "telefono": "+56 2 2993 5625",
+  "email": "",
+  "instagram": "https://www.instagram.com/eggycafeteria",
+  "hero_img": "https://images.unsplash.com/photo-1608039829572-78524f79c4c7?w=1800&q=70",
+  "colores": {
+    "c1": "#161616",
+    "c2": "#FFF9E6",
+    "c3": "#FFD21F"
+  },
+  "horario": [
+    [
+      "Lunes a viernes",
+      "8:00 – 20:00"
+    ],
+    [
+      "Sábado y domingo",
+      "8:30 – 14:00"
+    ]
+  ],
+  "carta": [
+    {
+      "categoria": "Al plato",
+      "items": [
+        {
+          "nombre": "Eggy Pochado",
+          "desc": "Huevo pochado sobre tostada con palta, mix de hojas verdes, tomates cherry salteados, ciboulette y limón",
+          "precio": ""
+        },
+        {
+          "nombre": "Eggy Pochado Doble",
+          "desc": "Dos tostadas con palta y un huevo pochado en cada una",
+          "precio": ""
+        },
+        {
+          "nombre": "Omeleggy",
+          "desc": "Omelette de dos o tres huevos con ciboulette, mix de hojas verdes y tomates cherry salteados",
+          "precio": ""
+        },
+        {
+          "nombre": "Eggy Champi",
+          "desc": "Omelette relleno de champiñones y espinaca",
+          "precio": ""
+        },
+        {
+          "nombre": "Omeleggy Queso Cabra-Espinaca",
+          "desc": "Omelette relleno de queso de cabra y espinaca",
+          "precio": ""
+        },
+        {
+          "nombre": "Eggynglish",
+          "desc": "Dos huevos fritos o revueltos, tocino, palta, champiñones, tomates cherry, hojas verdes y pancito",
+          "precio": ""
+        }
+      ]
+    },
+    {
+      "categoria": "Pailas",
+      "items": [
+        {
+          "nombre": "Eggy Clásica",
+          "desc": "Tres huevos fritos o revueltos en la clásica paila, con tostadas y mantequilla",
+          "precio": ""
+        },
+        {
+          "nombre": "Shakshuka",
+          "desc": "Dos huevos pochados en salsa de tomate natural con pimentones, cebolla y especias, palta y queso feta",
+          "precio": ""
+        }
+      ]
+    },
+    {
+      "categoria": "Tostadas",
+      "items": [
+        {
+          "nombre": "Eggy Frito",
+          "desc": "Dos tostadas en pan de campo con palta molida y dos huevos, ciboulette y sal de mar",
+          "precio": ""
+        },
+        {
+          "nombre": "Eggytoast",
+          "desc": "Dos tostadas de pan de campo con mantequilla y dos huevos",
+          "precio": ""
+        },
+        {
+          "nombre": "Eggy Vegan",
+          "desc": "Tostadas de masa madre con palta molida, tofu revuelto, tomates cherry salteados y ciboulette",
+          "precio": ""
+        }
+      ]
+    },
+    {
+      "categoria": "Sándwiches",
+      "items": [
+        {
+          "nombre": "Crosaneggy",
+          "desc": "Croissant con huevos revueltos",
+          "precio": ""
+        },
+        {
+          "nombre": "Súper Eggy",
+          "desc": "",
+          "precio": ""
+        },
+        {
+          "nombre": "Eggy Beicon",
+          "desc": "",
+          "precio": ""
+        },
+        {
+          "nombre": "Eggy Veggy",
+          "desc": "",
+          "precio": ""
+        }
+      ]
+    },
+    {
+      "categoria": "Café y otros",
+      "items": [
+        {
+          "nombre": "Americano",
+          "desc": "",
+          "precio": ""
+        },
+        {
+          "nombre": "Capuccino",
+          "desc": "",
+          "precio": ""
+        },
+        {
+          "nombre": "Latte",
+          "desc": "",
+          "precio": ""
+        },
+        {
+          "nombre": "Mocaccino",
+          "desc": "",
+          "precio": ""
+        },
+        {
+          "nombre": "Latte Nutella",
+          "desc": "",
+          "precio": ""
+        },
+        {
+          "nombre": "Espresso tónica",
+          "desc": "",
+          "precio": ""
+        },
+        {
+          "nombre": "Espresso naranja",
+          "desc": "",
+          "precio": ""
+        },
+        {
+          "nombre": "Matcha latte",
+          "desc": "",
+          "precio": ""
+        },
+        {
+          "nombre": "Chai latte",
+          "desc": "",
+          "precio": ""
+        },
+        {
+          "nombre": "Jugo del día",
+          "desc": "Natural",
+          "precio": ""
+        },
+        {
+          "nombre": "Ice tea",
+          "desc": "",
+          "precio": ""
+        }
+      ]
+    },
+    {
+      "categoria": "Dulces",
+      "items": [
+        {
+          "nombre": "Brownie",
+          "desc": "",
+          "precio": ""
+        },
+        {
+          "nombre": "Brownie sin azúcar",
+          "desc": "",
+          "precio": ""
+        },
+        {
+          "nombre": "Galleta Huevito",
+          "desc": "",
+          "precio": ""
+        },
+        {
+          "nombre": "Lemonie",
+          "desc": "",
+          "precio": ""
+        },
+        {
+          "nombre": "Medialuna con manjar",
+          "desc": "",
+          "precio": ""
+        },
+        {
+          "nombre": "NY Cheesecake",
+          "desc": "",
+          "precio": ""
+        }
+      ]
+    }
+  ],
+  "resenas": [],
+  "nota_carta": "Carta tomada de su tienda online (diciembre 2026). Precios por confirmar.",
+  "pedidos": {
+    "cta": "Pedir para retirar",
+    "titulo": "Pide, pasa y retira. Sin fila.",
+    "texto": "Elige tu preparación, dinos a qué hora pasas y tu pedido te espera listo. Llega directo a Eggy, sin intermediarios.",
+    "bullets": [
+      "Sin esperar mesa el fin de semana",
+      "Retiro a la hora que elijas",
+      "Directo a Eggy, sin comisión de apps"
+    ],
+    "opciones": [
+      "Eggy Pochado",
+      "Crosaneggy",
+      "Súper Eggy",
+      "Eggy Beicon",
+      "Eggy Clásica",
+      "Shakshuka",
+      "Otro"
+    ],
+    "fecha": false,
+    "hora": true,
+    "personas": false,
+    "detalle": "¿Fritos o revueltos? ¿Palta o queso? ¿Algo para tomar?",
+    "boton": "Enviar pedido",
+    "saludo": "Quiero pedir para retirar:",
+    "externo": {
+      "texto": "¿Prefieres delivery? Sigue pidiendo en nuestra tienda de Uber Eats →",
+      "url": "https://www.order.store/store/eggy-cafeteria/KnwsTJ9cQXW0xgB5vVBCJg"
+    }
+  },
+  "agenda": [],
+  "marca": {
+    "titulos": "Anton",
+    "texto": "DM Sans",
+    "item": "DM Sans",
+    "wordmark": "Pacifico",
+    "wordmark_texto": "Eggy",
+    "mayusculas": true,
+    "recto": false,
+    "ink": "#161616",
+    "hero": "color",
+    "hero_fondo": "#FFD21F",
+    "hero_texto": "#161616",
+    "kicker": "Providencia · Almirante Pastene 31",
+    "patron": "memphis",
+    "patron_colores": [
+      "#161616",
+      "#FF7A00"
+    ],
+    "patron_opacidad": 0.22
+  }
+};
+</script>
+<script>
+(function () {
+  const N = NEGOCIO, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const root = document.documentElement, setVar = (k, v) => v && root.style.setProperty("--" + k, v);
+  Object.entries(N.colores || {}).forEach(([k, v]) => setVar(k, v));
+  // Identidad visual del negocio (opcional)
+  const M = N.marca;
+  if (M) {
+    const fams = [...new Set([M.titulos, M.texto, M.item, M.wordmark].filter(Boolean))];
+    if (fams.length) {
+      const l = document.createElement("link"); l.rel = "stylesheet";
+      l.href = "https://fonts.googleapis.com/css2?" + fams.map(f => "family=" + f.replace(/ /g, "+") + ":wght@400;500;600;700;800").join("&") + "&display=swap";
+      document.head.appendChild(l);
+    }
+    const ff = f => `"${f}", system-ui, sans-serif`;
+    if (M.titulos) setVar("f-tit", ff(M.titulos));
+    if (M.texto) setVar("f-txt", ff(M.texto));
+    setVar("f-item", M.item ? ff(M.item) : (M.texto ? ff(M.texto) : ""));
+    setVar("ink", M.ink);
+    if (M.mayusculas) document.body.classList.add("mayus");
+    if (M.recto) document.body.classList.add("recto");
+    const wm = $("#wordmark");
+    if (M.wordmark) wm.style.fontFamily = ff(M.wordmark);
+    if (M.wordmark_espaciado) { wm.style.letterSpacing = M.wordmark_espaciado; wm.style.textTransform = "uppercase"; }
+    if (M.hero === "color") {
+      $("#hero").classList.add("hero-color");
+      $("#hero-foto").style.display = "none"; $("#hero-grad").style.display = "none";
+      setVar("hero-fondo", M.hero_fondo); setVar("hero-texto", M.hero_texto);
+    }
+    const pc = M.patron_colores || ["#000", "#000"], c0 = pc[0], c1 = pc[1] || pc[0];
+    const svgs = {
+      memphis: `<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180' fill='none' stroke-width='5' stroke-linecap='round'>
+        <path d='M15 40q12-18 24 0t24 0 24 0' stroke='${c0}'/><path d='M120 30l22 38h-44z' stroke='${c1}'/>
+        <circle cx='40' cy='130' r='12' stroke='${c1}'/><path d='M100 140l12-14 12 14 12-14 12 14' stroke='${c0}'/>
+        <circle cx='150' cy='110' r='4' fill='${c0}'/><circle cx='80' cy='95' r='4' fill='${c1}'/><circle cx='20' cy='170' r='3' fill='${c0}'/></svg>`,
+      geo: `<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96'>
+        ${[...Array(8)].map((_, i) => `<rect x='${i * 12}' y='${i * 12}' width='6' height='6' fill='${c0}'/><rect x='${90 - i * 12}' y='${i * 12}' width='6' height='6' fill='${c1}'/>`).join("")}</svg>`
+    };
+    if (svgs[M.patron]) {
+      const p = $("#hero-patron"); p.classList.remove("hidden");
+      p.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(svgs[M.patron])}")`;
+      p.style.opacity = M.patron_opacidad ?? .35;
+    }
+  }
+  document.title = N.nombre + " · " + N.comuna;
+  $$("[data-f]").forEach(el => el.textContent = N[el.dataset.f] || "");
+  $$("[data-bg]").forEach(el => el.style.backgroundImage = `url('${N[el.dataset.bg]}')`);
+  $$("[data-href]").forEach(el => N[el.dataset.href] ? el.href = N[el.dataset.href] : el.remove());
+  const contacto = msg => N.whatsapp ? `https://wa.me/${N.whatsapp}?text=${encodeURIComponent(msg)}`
+    : N.email ? `mailto:${N.email}?subject=${encodeURIComponent("Consulta desde la web")}&body=${encodeURIComponent(msg)}`
+    : N.telefono ? `tel:${N.telefono.replace(/\s/g, "")}` : (N.instagram || "#");
+  $$("[data-wa]").forEach(el => { el.href = contacto(el.dataset.wa); el.target = "_blank"; });
+  if (!N.whatsapp) document.querySelectorAll('a[aria-label="WhatsApp"]').forEach(el => { el.style.display = "none"; });
+  // Botones de canal: etiqueta según el canal real; se ocultan si solo hay Instagram (ya tiene su botón)
+  const canal = N.whatsapp ? "WhatsApp" : N.email ? "Escríbenos" : N.telefono ? "Llámanos" : "";
+  document.querySelectorAll("[data-canal]").forEach(el => { if (canal) el.textContent = canal; else el.style.display = "none"; });
+  $("#mapa").src = "https://www.google.com/maps?q=" + encodeURIComponent(N.maps_query) + "&output=embed";
+  $("#horario").innerHTML = N.horario.map(([d, h]) => `<tr class="border-b border-black/10"><td class="py-2 pr-6">${esc(d)}</td><td class="py-2 font-semibold text-right">${esc(h)}</td></tr>`).join("");
+  // Carta con pestañas
+  const tabs = $("#tabs"), cont = $("#carta-items");
+  const show = i => {
+    $$(".tab", tabs).forEach((t, j) => t.setAttribute("aria-selected", i === j));
+    cont.innerHTML = N.carta[i].items.map(it => `
+      <div><div class="flex items-end"><span class="item-nom text-lg font-semibold">${esc(it.nombre)}</span><span class="dots"></span>
+      <span class="font-semibold text-c1">${esc(it.precio)}</span></div>
+      ${it.desc ? `<p class="text-sm text-black/60 mt-1">${esc(it.desc)}</p>` : ""}</div>`).join("");
+  };
+  tabs.innerHTML = N.carta.map((c, i) => `<button class="tab px-5 py-2 rounded-full border border-c1 text-sm font-medium" role="tab">${esc(c.categoria)}</button>`).join("");
+  $$(".tab", tabs).forEach((t, i) => t.onclick = () => show(i));
+  show(0);
+  // Reseñas
+  if (!N.resenas.length) $("#resenas-sec").remove();
+  else $("#resenas").innerHTML = N.resenas.map(r => `<figure class="bg-white rounded-2xl p-6 shadow-sm">
+    <div class="text-c3">★★★★★</div><blockquote class="mt-3">“${esc(r.texto)}”</blockquote>
+    <figcaption class="mt-4 text-sm text-black/60">— ${esc(r.autor)} · ${esc(r.fuente)}</figcaption></figure>`).join("");
+  if (N.nota_carta) $("#nota-carta").textContent = N.nota_carta;
+  if (M && M.kicker) $("#hero-kicker").textContent = M.kicker;
+  if (M && M.wordmark_texto) $("#wordmark").textContent = M.wordmark_texto;
+  // Agenda (opcional)
+  if (N.agenda && N.agenda.length) {
+    $("#agenda-sec").classList.remove("hidden");
+    if (N.agenda_titulo) $("#agenda-titulo").textContent = N.agenda_titulo;
+    if (N.agenda_sub) $("#agenda-sub").textContent = N.agenda_sub;
+    $("#agenda").innerHTML = N.agenda.map(a => `<article class="border-2 border-c1 rounded-2xl p-6 bg-white">
+      <p class="text-xs font-semibold uppercase tracking-widest text-c1">${esc(a.fecha)}</p>
+      <h3 class="serif text-2xl font-bold mt-2">${esc(a.titulo)}</h3>
+      ${a.desc ? `<p class="text-sm text-black/60 mt-2">${esc(a.desc)}</p>` : ""}</article>`).join("");
+  }
+  // Sección de pedidos configurable
+  const P = N.pedidos;
+  if (P) {
+    if (P.cta) $("#cta-pedidos").textContent = P.cta;
+    if (P.titulo) $("#ped-titulo").textContent = P.titulo;
+    if (P.texto) $("#ped-texto").textContent = P.texto;
+    if (P.bullets) $("#ped-bullets").innerHTML = P.bullets.map(b => `<li>✓ ${esc(b)}</li>`).join("");
+    if (P.opciones) $("#ped-opciones").innerHTML = P.opciones.map(o => `<option>${esc(o)}</option>`).join("");
+    const toggle = (id, on) => { const el = $(id); el.classList.toggle("hidden", !on); el.disabled = !on; };
+    toggle("#ped-fecha", P.fecha !== false); toggle("#ped-hora", !!P.hora); toggle("#ped-personas", P.personas !== false);
+    if (P.detalle) $("#ped-detalle").placeholder = P.detalle;
+    if (P.boton) $("#ped-boton").textContent = P.boton;
+    if (P.externo && P.externo.url) { const x = $("#ped-externo"); x.href = P.externo.url; x.textContent = P.externo.texto; x.classList.remove("hidden"); x.classList.add("inline-block"); }
+  }
+  const destino = N.whatsapp ? "WhatsApp" : N.email ? "email" : N.telefono ? "teléfono" : "Instagram";
+  if (!P || !P.boton) $("#ped-boton").textContent = `Enviar pedido por ${destino}`;
+  // Formulario → canal de contacto
+  $("#form-pedido").onsubmit = e => {
+    e.preventDefault();
+    const lines = [...new FormData(e.target)].filter(([, v]) => v).map(([k, v]) => `• ${k}: ${v}`);
+    window.open(contacto(`Hola ${N.nombre}! ${(P && P.saludo) || "Quiero hacer un pedido:"}\n` + lines.join("\n")), "_blank");
+  };
+})();
+</script>
+</body>
+</html>

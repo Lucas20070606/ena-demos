@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Propuesta · ENA Project</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #0e0f13; --paper: #f5f3ee; --acc: #ff6b35; }
+  body { font-family: Inter, system-ui, sans-serif; background: var(--paper); color: var(--ink); }
+  .serif { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
+  .bg-ink { background: var(--ink); } .text-acc { color: var(--acc); } .bg-acc { background: var(--acc); } .border-acc { border-color: var(--acc); }
+  .frame { aspect-ratio: 16/10; }
+  @media print { .no-print { display: none } }
+</style>
+</head>
+<body>
+<header class="bg-ink text-white">
+  <div class="max-w-5xl mx-auto px-6 pt-8 pb-20">
+    <div class="flex items-center justify-between text-sm text-white/60">
+      <span class="font-semibold text-white tracking-wide">ENA PROJECT</span>
+      <span data-f="fecha"></span>
+    </div>
+    <p class="mt-16 text-acc text-sm font-semibold uppercase tracking-[.2em]">Propuesta personalizada</p>
+    <h1 class="serif text-5xl sm:text-7xl mt-4 leading-[1.02]">Una web y menos trabajo manual para <i data-f="negocio"></i></h1>
+    <p class="mt-6 max-w-2xl text-white/70 text-lg" data-f="intro"></p>
+    <p class="mt-8 text-sm text-white/50">Preparada por Lucas Ávila · Fundador de ENA Project</p>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-6">
+  <!-- 1. Diagnóstico -->
+  <section class="-mt-10 bg-white rounded-3xl shadow-sm p-8 sm:p-10">
+    <p class="text-sm font-semibold text-acc">01 · Diagnóstico</p>
+    <h2 class="serif text-4xl mt-2">Lo que vimos de tu presencia digital</h2>
+    <p class="text-black/55 mt-2 text-sm">Revisamos tu Instagram, Google y web el <span data-f="fecha"></span>.</p>
+    <div id="hallazgos" class="grid md:grid-cols-3 gap-5 mt-8"></div>
+  </section>
+
+  <!-- 2. Demo -->
+  <section class="py-20">
+    <p class="text-sm font-semibold text-acc">02 · Así podría verse</p>
+    <h2 class="serif text-4xl mt-2">Te armamos una demo con tu información</h2>
+    <p class="text-black/60 mt-3 max-w-2xl" data-f="demo_texto"></p>
+    <div id="marca-sec" class="hidden mt-8 bg-white rounded-2xl p-6 sm:p-8 grid md:grid-cols-[1fr_1.2fr] gap-8">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-black/40">Diseñada con tu identidad</p>
+        <p id="marca-lectura" class="mt-3"></p>
+        <div id="marca-colores" class="mt-5 flex flex-wrap gap-3"></div>
+      </div>
+      <ul id="marca-elementos" class="space-y-3 text-sm"></ul>
+    </div>
+    <div class="mt-8 rounded-2xl overflow-hidden shadow-2xl border border-black/10 bg-white">
+      <div class="flex items-center gap-2 px-4 py-3 bg-[#ececec]">
+        <span class="w-3 h-3 rounded-full bg-[#ff5f57]"></span><span class="w-3 h-3 rounded-full bg-[#febc2e]"></span><span class="w-3 h-3 rounded-full bg-[#28c840]"></span>
+        <span class="ml-3 text-xs text-black/50 truncate" data-f="negocio"></span>
+      </div>
+      <iframe src="../index.html" class="frame w-full border-0 bg-white" loading="lazy" title="Demo"></iframe>
+    </div>
+    <div class="mt-6 flex flex-wrap gap-3 no-print">
+      <a href="../index.html" target="_blank" class="bg-ink text-white px-6 py-3 rounded-full font-semibold">Abrir la demo completa →</a>
+      <span class="text-sm text-black/50 self-center">Pruébala en tu celular: los botones y formularios funcionan.</span>
+    </div>
+    <ul id="incluye" class="mt-8 grid sm:grid-cols-2 gap-3 text-sm"></ul>
+  </section>
+
+  <!-- 3. Automatizaciones -->
+  <section class="pb-20">
+    <p class="text-sm font-semibold text-acc">03 · Más allá de la web</p>
+    <h2 class="serif text-4xl mt-2">Tareas que podrían hacerse solas</h2>
+    <p class="text-black/60 mt-3 max-w-2xl">Ideas según lo que vimos. Antes de automatizar entendemos cómo funcionas hoy: <b>primero procesos, después tecnología.</b></p>
+    <div id="automatizaciones" class="mt-8 space-y-4"></div>
+  </section>
+
+  <!-- 4. Método -->
+  <section class="pb-20">
+    <div class="bg-ink text-white rounded-3xl p-8 sm:p-12">
+      <p class="text-sm font-semibold text-acc">04 · Cómo trabajamos</p>
+      <div class="grid md:grid-cols-3 gap-8 mt-8">
+        <div><p class="serif text-5xl text-acc">1</p><h3 class="font-semibold text-lg mt-2">Diagnóstico</h3><p class="text-white/65 text-sm mt-2">Conversamos 15–20 minutos para entender cómo llegan tus clientes, pedidos y reservas hoy.</p></div>
+        <div><p class="serif text-5xl text-acc">2</p><h3 class="font-semibold text-lg mt-2">Optimización</h3><p class="text-white/65 text-sm mt-2">Ordenamos el flujo. Muchas veces la mitad del problema se resuelve sin tecnología.</p></div>
+        <div><p class="serif text-5xl text-acc">3</p><h3 class="font-semibold text-lg mt-2">Automatización</h3><p class="text-white/65 text-sm mt-2">Recién ahí lanzamos tu web y las automatizaciones, y las ajustamos contigo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Portfolio (se oculta si está vacío) -->
+  <section id="portfolio-sec" class="pb-20">
+    <p class="text-sm font-semibold text-acc">05 · Trabajos recientes</p>
+    <div id="portfolio" class="grid sm:grid-cols-2 gap-5 mt-6"></div>
+  </section>
+
+  <!-- 6. CTA -->
+  <section class="pb-24">
+    <div class="border-2 border-acc rounded-3xl p-8 sm:p-12 text-center">
+      <h2 class="serif text-4xl sm:text-5xl">¿Lo conversamos 15 minutos?</h2>
+      <p class="text-black/60 mt-4 max-w-xl mx-auto">Te muestro la demo en vivo, la ajustamos a lo que realmente necesitas y ves si te hace sentido. Sin compromiso.</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3 no-print">
+        <a id="cta-wa" target="_blank" class="bg-acc text-white px-7 py-3.5 rounded-full font-semibold">Escribirme por WhatsApp</a>
+        <a id="cta-mail" class="border border-black/20 px-7 py-3.5 rounded-full font-semibold">Responder por email</a>
+      </div>
+      <p class="mt-8 text-sm text-black/50" id="firma"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="text-center text-xs text-black/40 pb-10 px-6">
+  Propuesta preparada por ENA Project para <span data-f="negocio"></span>. Las imágenes de la demo son referenciales.
+  Si prefieres no recibir más información, respóndenos "no" y no volveremos a escribirte.
+</footer>
+
+<script>
+const PROPUESTA = {
+  "negocio": "Santa Filomena Bakery",
+  "fecha": "16 de diciembre de 2026",
+  "intro": "Santa Filomena lleva desde 2015 haciendo tortas y pastelería en calle Seminario. Esa trayectoria merece una vitrina online que funcione.",
+  "hallazgos": [
+    {
+      "titulo": "El link de tu Instagram lleva a una página caída",
+      "detalle": "santafilomenabakery.com, el link de tu bio, no carga: el dominio no responde. Queda una versión antigua de la web en WordPress, pero no está enlazada desde ningún lado.",
+      "impacto": "Quien llega desde Instagram o Google no encuentra tu carta ni cómo encargarte una torta."
+    },
+    {
+      "titulo": "Encargar una torta depende de llamar o escribir",
+      "detalle": "El único formulario está en la web antigua, que nadie encuentra, y no hay un WhatsApp público para encargos.",
+      "impacto": "Los encargos se coordinan a mano, con riesgo de perder detalles como la fecha, el sabor o el mensaje."
+    },
+    {
+      "titulo": "Tus tortas no están a la vista",
+      "detalle": "Tu carta y tus tortas no aparecen en ninguna página activa, y tu Instagram no muestra un catálogo.",
+      "impacto": "El cliente no sabe qué puede pedir antes de escribirte."
+    }
+  ],
+  "demo_texto": "Una web para una pastelería: tus tortas a la vista y un formulario de encargo que ordena fecha, personas, sabor y mensaje antes de que llegue a ti. La carta de la demo es referencial: la completamos con tus productos y fotos.",
+  "incluye": [
+    "Vitrina de tortas y pastelería",
+    "Formulario de encargo con fecha, personas y detalle",
+    "Mapa e Instagram",
+    "Diseñada para verse perfecta en celular"
+  ],
+  "automatizaciones": [
+    {
+      "problema": "Los encargos de tortas se coordinan por mensajes.",
+      "solucion": "Formulario de encargo que llega a tu WhatsApp y a una planilla con todos los pedidos por fecha.",
+      "beneficio": "Ningún encargo se pierde y ves la semana completa de un vistazo."
+    },
+    {
+      "problema": "Antes de pedir, los clientes preguntan lo mismo (sabores, tamaños, plazos).",
+      "solucion": "Respuestas automáticas en Instagram con el link a tu catálogo.",
+      "beneficio": "Menos tiempo respondiendo y más tiempo en el horno."
+    },
+    {
+      "problema": "Confirmar encargos y recordar retiros es manual.",
+      "solucion": "Confirmación automática del encargo y recordatorio el día antes del retiro.",
+      "beneficio": "Menos olvidos y retiros a tiempo."
+    }
+  ],
+  "portfolio": [
+    {
+      "rubro": "Comercio · Importadora en Santiago",
+      "nombre": "Sistema de control de asistencia y horas",
+      "resumen": "Reemplazamos el registro manual por un kiosco de marcaje con RUT + PIN. Calcula solo atrasos, horas extra y su efecto en el sueldo, genera reportes en Excel/PDF y envía un resumen diario por correo al administrador."
+    }
+  ],
+  "ena_whatsapp": "",
+  "ena_email": "ena.project.ai.agency@gmail.com",
+  "firma": "Lucas Ávila · Fundador, ENA Project"
+};
+</script>
+<script>
+(function () {
+  const P = PROPUESTA, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  document.title = `Propuesta para ${P.negocio} · ENA Project`;
+  const M = P.marca;
+  if (M) {
+    if (M.acento) document.documentElement.style.setProperty("--acc", M.acento);
+    $("#marca-sec").classList.remove("hidden");
+    $("#marca-lectura").textContent = M.lectura || "";
+    $("#marca-colores").innerHTML = (M.colores || []).map(c => `<div class="flex items-center gap-2 text-xs">
+      <span class="w-9 h-9 rounded-full border border-black/10" style="background:${esc(c.hex)}"></span>${esc(c.nombre)}</div>`).join("");
+    $("#marca-elementos").innerHTML = (M.elementos || []).map(t => `<li class="flex gap-3"><span class="text-acc font-bold">→</span><span>${esc(t)}</span></li>`).join("");
+  }
+  $$("[data-f]").forEach(el => el.textContent = P[el.dataset.f] || "");
+  $("#hallazgos").innerHTML = P.hallazgos.map((h, i) => `<div class="rounded-2xl bg-[var(--paper)] p-6">
+    <p class="serif text-4xl text-acc">0${i + 1}</p><h3 class="font-semibold text-lg mt-2">${esc(h.titulo)}</h3>
+    <p class="text-sm text-black/65 mt-2">${esc(h.detalle)}</p><p class="text-sm mt-3 pt-3 border-t border-black/10"><b>Impacto:</b> ${esc(h.impacto)}</p></div>`).join("");
+  $("#incluye").innerHTML = P.incluye.map(t => `<li class="flex gap-3 items-start"><span class="text-acc font-bold">✓</span>${esc(t)}</li>`).join("");
+  $("#automatizaciones").innerHTML = P.automatizaciones.map(a => `<div class="grid md:grid-cols-3 gap-px bg-black/10 rounded-2xl overflow-hidden">
+    <div class="bg-white p-6"><p class="text-xs font-semibold text-black/40 uppercase tracking-wider">Hoy</p><p class="mt-2">${esc(a.problema)}</p></div>
+    <div class="bg-white p-6"><p class="text-xs font-semibold text-acc uppercase tracking-wider">Automatizado</p><p class="mt-2 font-medium">${esc(a.solucion)}</p></div>
+    <div class="bg-white p-6"><p class="text-xs font-semibold text-black/40 uppercase tracking-wider">Resultado</p><p class="mt-2">${esc(a.beneficio)}</p></div></div>`).join("");
+  if (!P.portfolio.length) $("#portfolio-sec").remove();
+  else $("#portfolio").innerHTML = P.portfolio.map(p => {
+    const inner = `<p class="text-xs text-black/40 uppercase tracking-wider">${esc(p.rubro)}</p><h3 class="font-semibold text-lg mt-1">${esc(p.nombre)}</h3>
+      <p class="text-sm text-black/60 mt-2">${esc(p.resumen)}</p>`;
+    return p.link
+      ? `<a href="${esc(p.link)}" target="_blank" class="block bg-white rounded-2xl p-6 hover:shadow-md transition">${inner}<p class="text-sm text-acc mt-3 font-semibold">Ver proyecto →</p></a>`
+      : `<div class="bg-white rounded-2xl p-6">${inner}<p class="text-xs text-black/40 mt-3">Sistema interno del cliente · demo disponible en la reunión</p></div>`;
+  }).join("");
+  const msg = `Hola Lucas! Vi la propuesta para ${P.negocio} y me interesa conversar.`;
+  if (P.ena_whatsapp) $("#cta-wa").href = `https://wa.me/${P.ena_whatsapp}?text=${encodeURIComponent(msg)}`; else $("#cta-wa").remove();
+  $("#cta-mail").href = `mailto:${P.ena_email}?subject=${encodeURIComponent("Propuesta " + P.negocio)}&body=${encodeURIComponent(msg)}`;
+  $("#firma").textContent = P.firma + " · " + P.ena_email;
+})();
+</script>
+</body>
+</html>

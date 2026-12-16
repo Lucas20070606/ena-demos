@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demo · Cafetería</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Fraunces:opsz,wght@9..144,800;9..144,900&family=Space+Mono:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<!-- Estilo "afiche": para negocios cuya identidad son afiches/ilustración (colores saturados, tipografía pesada, risografía).
+     Usar solo si su IG tiene ese lenguaje gráfico. No se copian sus ilustraciones ni su logo: se evocan con color, tipo y textura. -->
+<style>
+  :root { --azul: #1F4BFF; --violeta: #7C4DFF; --naranjo: #FFA51F; --coral: #F2503F; --amarillo: #FFD400;
+          --papel: #EFE8DA; --negro: #111111; --cian: #2AA3DB; }
+  body { font-family: Archivo, system-ui, sans-serif; background: var(--papel); color: var(--negro); }
+  .heavy { font-weight: 900; font-stretch: 78%; text-transform: uppercase; line-height: .88; letter-spacing: -.01em; }
+  .mono { font-family: "Space Mono", ui-monospace, monospace; }
+  .serif { font-family: Fraunces, Georgia, serif; font-weight: 900; }
+  .mano { font-family: Caveat, cursive; font-weight: 700; }
+  .rayas { background: repeating-linear-gradient(90deg, var(--naranjo) 0 10px, var(--violeta) 10px 20px); }
+  .rayas-v { background: repeating-linear-gradient(90deg, var(--violeta) 0 14px, var(--naranjo) 14px 19px); }
+  .puntos { background-image: radial-gradient(rgba(0,0,0,.22) 1.2px, transparent 1.4px); background-size: 7px 7px; }
+  /* grano de risografía en toda la página */
+  body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .13; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  /* foto en duotono tipo riso */
+  .riso { position: relative; overflow: hidden; }
+  .riso img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.35) brightness(1.05); mix-blend-mode: multiply; }
+  .ticker { display: flex; width: max-content; animation: tick 28s linear infinite; }
+  @keyframes tick { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .ticker { animation: none; } }
+  .afiche { aspect-ratio: 3/4; position: relative; overflow: hidden; overflow-wrap: anywhere; hyphens: auto; }
+  @media (min-width: 640px) { .afiche { aspect-ratio: 4/5; } }
+  .chip { box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+</style>
+</head>
+<body>
+<!-- BANNER OBLIGATORIO: no quitar (lo valida publicar_demo.py) -->
+<div id="ena-demo-banner" class="relative z-[70] text-xs sm:text-sm text-center py-2 px-3 bg-black text-white">
+  Demo de propuesta creada por <b>ENA Project</b> para <span data-f="nombre"></span> · No es el sitio oficial ·
+  <a href="./propuesta/index.html" class="underline font-semibold">Ver propuesta →</a>
+</div>
+
+<header class="sticky top-0 z-50 bg-[var(--papel)] border-b-2 border-black">
+  <nav class="max-w-6xl mx-auto flex items-center justify-between px-5 py-3">
+    <a href="#" class="heavy text-2xl tracking-[.4em]" data-f="wordmark"></a>
+    <div class="hidden sm:flex gap-7 mono text-xs uppercase">
+      <a href="#especiales">Carta</a><a href="#agenda">Agenda</a><a href="#pedidos">Pedidos</a><a href="#visitanos">Visítanos</a>
+    </div>
+    <a href="#pedidos" class="bg-black text-white mono text-xs uppercase px-4 py-2.5">Pedir</a>
+  </nav>
+</header>
+
+<!-- HERO: afiche azul -->
+<section class="bg-[var(--azul)] border-b-2 border-black">
+  <div class="max-w-6xl mx-auto px-5 pt-12 pb-10 grid md:grid-cols-[1.25fr_.75fr] gap-10 items-center">
+    <div>
+      <p class="mono text-xs uppercase text-white/90" data-f="kicker"></p>
+      <h1 class="heavy text-[19vw] sm:text-8xl md:text-[8.5rem] mt-4 text-black" data-f="slogan"></h1>
+      <p class="mt-6 max-w-md text-white text-lg leading-snug" data-f="bajada"></p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#especiales" class="bg-black text-white font-bold uppercase text-sm px-6 py-3.5">Ver la carta</a>
+        <a href="#pedidos" class="bg-[var(--amarillo)] text-black font-bold uppercase text-sm px-6 py-3.5 border-2 border-black">Pedir para llevar</a>
+      </div>
+    </div>
+    <figure class="rotate-[2.5deg]">
+      <div class="riso afiche bg-[var(--naranjo)] border-2 border-black shadow-[8px_8px_0_#111]"><img id="hero-img" alt=""></div>
+      <figcaption class="mono text-[10px] text-white/80 mt-2">Imagen referencial</figcaption>
+    </figure>
+  </div>
+  <div id="horario-barra" class="bg-black text-white mono text-[11px] sm:text-sm uppercase px-5 py-3 text-center"></div>
+</section>
+
+<!-- TICKER -->
+<div class="rayas border-b-2 border-black overflow-hidden py-3">
+  <div class="ticker heavy text-3xl sm:text-4xl text-black whitespace-nowrap" id="ticker"></div>
+</div>
+
+<!-- ESPECIALES: afiche cian -->
+<section id="especiales" class="bg-[var(--cian)] border-b-2 border-black">
+  <div class="max-w-5xl mx-auto px-5 py-16">
+    <div class="bg-[var(--papel)] border-2 border-black rounded-[28px] p-6 sm:p-10">
+      <p class="mono text-xs uppercase text-center" id="esp-kicker"></p>
+      <h2 class="heavy text-[13vw] sm:text-7xl text-center mt-2" id="esp-titulo"></h2>
+      <div id="esp-items" class="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-8 mt-10"></div>
+      <p class="mono text-[11px] uppercase text-center mt-10 pt-5 border-t-2 border-black" id="esp-nota"></p>
+    </div>
+    <div id="carta" class="grid sm:grid-cols-2 gap-6 mt-8"></div>
+    <p class="mono text-[11px] text-black/70 text-center mt-6" data-f="nota_carta"></p>
+  </div>
+</section>
+
+<!-- AGENDA: muro de afiches -->
+<section id="agenda" class="border-b-2 border-black">
+  <div class="max-w-6xl mx-auto px-5 py-16">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 class="heavy text-6xl sm:text-8xl" data-f="agenda_titulo"></h2>
+      <p class="max-w-sm text-sm" data-f="agenda_sub"></p>
+    </div>
+    <div id="afiches" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-10"></div>
+  </div>
+</section>
+
+<!-- PEDIDOS: rayas Biba -->
+<section id="pedidos" class="rayas-v border-b-2 border-black">
+  <div class="max-w-6xl mx-auto px-5 py-16 grid md:grid-cols-2 gap-8 items-start">
+    <div class="bg-[var(--azul)] border-2 border-black p-7 sm:p-9 shadow-[8px_8px_0_#111]">
+      <h2 class="heavy text-5xl sm:text-6xl text-black" id="ped-titulo"></h2>
+      <p class="mt-5 text-white text-lg" id="ped-texto"></p>
+      <ul id="ped-bullets" class="mt-6 space-y-2 mono text-xs uppercase text-white"></ul>
+    </div>
+    <form id="form-pedido" class="bg-[var(--papel)] border-2 border-black p-6 space-y-3 shadow-[8px_8px_0_#111]">
+      <p class="mono text-xs uppercase">Pedido para retirar</p>
+      <input name="Nombre" required placeholder="Tu nombre" class="w-full border-2 border-black bg-white px-4 py-3">
+      <select name="Pedido" id="ped-opciones" class="w-full border-2 border-black bg-white px-4 py-3"></select>
+      <label class="block mono text-[11px] uppercase">Hora de retiro
+        <input name="Hora de retiro" type="time" class="mt-1 w-full border-2 border-black bg-white px-4 py-3 normal-case"></label>
+      <textarea name="Detalle" id="ped-detalle" rows="3" class="w-full border-2 border-black bg-white px-4 py-3"></textarea>
+      <button id="ped-boton" class="w-full bg-black text-white font-bold uppercase py-3.5"></button>
+    </form>
+  </div>
+</section>
+
+<!-- VISÍTANOS -->
+<section id="visitanos" class="max-w-6xl mx-auto px-5 py-16 grid md:grid-cols-2 gap-10">
+  <div>
+    <p class="mono text-xs uppercase">Visítanos</p>
+    <h2 class="heavy text-6xl sm:text-7xl mt-2" data-f="direccion_corta"></h2>
+    <p class="mt-3" data-f="direccion"></p>
+    <table id="horario" class="mt-6 mono text-sm w-full max-w-sm"></table>
+    <div class="mt-7 flex flex-wrap gap-3">
+      <a id="btn-contacto" target="_blank" class="bg-black text-white font-bold uppercase text-sm px-5 py-3"></a>
+      <a data-href="instagram" target="_blank" class="border-2 border-black font-bold uppercase text-sm px-5 py-3">Instagram</a>
+      <a data-href="playlist" target="_blank" class="bg-[var(--amarillo)] border-2 border-black font-bold uppercase text-sm px-5 py-3">♫ Lo que suena en la barra</a>
+    </div>
+  </div>
+  <iframe id="mapa" class="w-full h-80 border-2 border-black" loading="lazy"></iframe>
+</section>
+
+<footer class="border-t-2 border-black py-8 text-center mono text-[11px] text-black/60 px-5">
+  <p>© <span data-f="nombre"></span> · <span data-f="direccion"></span></p>
+  <p class="mt-1">Imágenes referenciales. Demo de propuesta diseñada por ENA Project.</p>
+</footer>
+
+<script>
+const NEGOCIO = {
+  "nombre": "Felix Café",
+  "wordmark": "FELIX",
+  "slogan": "Café al paso.",
+  "kicker": "Coyancura 2223 · Providencia",
+  "bajada": "Café de especialidad junto a Plaza Lyon, a pasos del Metro Los Leones. Pop-ups, talleres y colaboraciones en la barra.",
+  "direccion": "Coyancura 2223, Providencia",
+  "direccion_corta": "Coyancura 2223",
+  "maps_query": "Coyancura 2223, Providencia, Santiago, Chile",
+  "whatsapp": "",
+  "telefono": "",
+  "email": "hola@felixcafe.cl",
+  "instagram": "https://www.instagram.com/felixcafe.cl/",
+  "playlist": "https://tinyurl.com/FelixMP3",
+  "hero_img": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200&q=70",
+  "colores": {
+    "azul": "#1F4BFF",
+    "violeta": "#7C4DFF",
+    "naranjo": "#FFA51F",
+    "coral": "#F2503F",
+    "amarillo": "#FFD400",
+    "papel": "#EFE8DA",
+    "cian": "#2AA3DB"
+  },
+  "horario": [
+    [
+      "Lun–Vie",
+      "7:30 – 19:00"
+    ],
+    [
+      "Sáb–Dom",
+      "9:00 – 13:30"
+    ]
+  ],
+  "ticker": [
+    "Café al paso",
+    "Pop-ups",
+    "Talleres",
+    "Colaboraciones",
+    "Coyancura 2223",
+    "Especiales Biba"
+  ],
+  "especiales": {
+    "kicker": "Temporada Biba 03",
+    "titulo": "Especiales",
+    "nota": "Presentado por Thomas Henry",
+    "items": [
+      {
+        "nombre": "Affogato",
+        "desc": "Espresso + helado de vainilla Camila Fiol"
+      },
+      {
+        "nombre": "Chai vainilla",
+        "desc": "Chai latte de avena + helado de vainilla Camila Fiol"
+      },
+      {
+        "nombre": "Matcha ginger",
+        "desc": "Matcha + ginger beer Thomas Henry"
+      },
+      {
+        "nombre": "Espresso tonic",
+        "desc": "Espresso + tónica Thomas Henry"
+      },
+      {
+        "nombre": "Cold brew pomelo",
+        "desc": "Cold brew + tónica Thomas Henry Pink Grapefruit"
+      },
+      {
+        "nombre": "Cold brew naranja",
+        "desc": "Cold brew + jugo de naranja"
+      }
+    ]
+  },
+  "carta": [
+    {
+      "categoria": "La de siempre",
+      "items": [
+        {
+          "nombre": "Capuccino",
+          "desc": "leche vegetal disponible"
+        },
+        {
+          "nombre": "Flat white",
+          "desc": ""
+        },
+        {
+          "nombre": "Cold brew tonic",
+          "desc": "16 h en frío"
+        }
+      ]
+    },
+    {
+      "categoria": "Para acompañar",
+      "items": [
+        {
+          "nombre": "Maxi cookie chips",
+          "desc": "vegana"
+        },
+        {
+          "nombre": "Brownie vegano",
+          "desc": ""
+        },
+        {
+          "nombre": "Carrot cake",
+          "desc": ""
+        },
+        {
+          "nombre": "Queque de limón",
+          "desc": ""
+        }
+      ]
+    }
+  ],
+  "nota_carta": "Carta referencial armada con sus afiches y prensa; la completamos con la carta vigente.",
+  "agenda_titulo": "Pasa en Felix",
+  "agenda_sub": "Ejemplos reales de su Instagram. Cada pop-up, taller y colaboración queda aquí con su fecha, no perdido en el feed.",
+  "agenda": [
+    {
+      "fecha": "07/11",
+      "titulo": "Mirai pop-up",
+      "texto": "Desde las 10:00 · Coyancura 2223",
+      "estilo": "papel"
+    },
+    {
+      "fecha": "10–13:30",
+      "titulo": "Pop-up Pedritos® por Franci",
+      "texto": "Y ahora también los retiras en Felix",
+      "estilo": "azul"
+    },
+    {
+      "fecha": "Jueves de oct.",
+      "titulo": "Felix x Oatly: tu bebida vegetal es gratis",
+      "texto": "",
+      "estilo": "serif"
+    },
+    {
+      "fecha": "13/09",
+      "titulo": "Sigue La Corriente pop-up",
+      "texto": "Desde las 10:00",
+      "estilo": "amarillo"
+    },
+    {
+      "fecha": "Taller",
+      "titulo": "Filtrados V60 en Felix",
+      "texto": "",
+      "estilo": "mano"
+    },
+    {
+      "fecha": "Biba³",
+      "titulo": "Biba 3",
+      "texto": "Felix · Chavarri · Apunte · Bestiario",
+      "estilo": "rayas"
+    },
+    {
+      "fecha": "29/11",
+      "titulo": "Adhana pop-up",
+      "texto": "Domingo desde las 10:00",
+      "estilo": "coral"
+    },
+    {
+      "fecha": "27/11",
+      "titulo": "LEMIND en Felix",
+      "texto": "Viernes 17:00",
+      "estilo": "violeta"
+    }
+  ],
+  "pedidos": {
+    "titulo": "Adelanta tu café.",
+    "texto": "Pide antes, dinos a qué hora pasas y tu café te espera en la barra. Al paso, pero sin fila.",
+    "bullets": [
+      "Sin fila en la mañana",
+      "Retiro a la hora que elijas",
+      "Leche vegetal disponible"
+    ],
+    "opciones": [
+      "Capuccino",
+      "Flat white",
+      "Cold brew tonic",
+      "Espresso tonic",
+      "Matcha ginger",
+      "Otro"
+    ],
+    "detalle": "Tamaño, leche vegetal, algo para acompañar…",
+    "saludo": "Quiero pedir para retirar:"
+  }
+};
+</script>
+<script>
+(function () {
+  const N = NEGOCIO, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  Object.entries(N.colores || {}).forEach(([k, v]) => document.documentElement.style.setProperty("--" + k, v));
+  document.title = N.nombre + " · " + (N.direccion || "");
+  $$("[data-f]").forEach(el => el.textContent = N[el.dataset.f] || "");
+  $$("[data-href]").forEach(el => { if (N[el.dataset.href]) el.href = N[el.dataset.href]; else el.style.display = "none"; });
+  $("#hero-img").src = N.hero_img;
+  $("#horario-barra").textContent = N.horario.map(([d, h]) => `${d} ${h}`).join("  ·  ") + "  —  " + N.direccion;
+  $("#horario").innerHTML = N.horario.map(([d, h]) => `<tr class="border-b-2 border-black"><td class="py-2 pr-6 uppercase">${esc(d)}</td><td class="py-2 font-bold text-right">${esc(h)}</td></tr>`).join("");
+  $("#mapa").src = "https://www.google.com/maps?q=" + encodeURIComponent(N.maps_query) + "&output=embed";
+  // Ticker (duplicado para el loop)
+  const t = N.ticker.map(x => `<span class="px-6">${esc(x)}</span><span>✦</span>`).join("");
+  $("#ticker").innerHTML = t + t;
+  // Especiales
+  const E = N.especiales;
+  $("#esp-kicker").textContent = E.kicker || ""; $("#esp-titulo").textContent = E.titulo; $("#esp-nota").textContent = E.nota || "";
+  $("#esp-items").innerHTML = E.items.map(i => `<div><p class="heavy text-2xl sm:text-3xl">${esc(i.nombre)}</p>
+    ${i.desc ? `<p class="text-sm mt-2 leading-snug">${esc(i.desc)}</p>` : ""}</div>`).join("");
+  $("#carta").innerHTML = N.carta.map(c => `<div class="bg-[var(--papel)] border-2 border-black p-6">
+    <p class="heavy text-3xl">${esc(c.categoria)}</p><ul class="mt-4 mono text-sm space-y-1.5">
+    ${c.items.map(i => `<li class="flex justify-between border-b border-black/20 pb-1.5"><span>${esc(typeof i === "string" ? i : i.nombre)}</span>${i.desc ? `<span class="text-black/55 text-xs self-end">${esc(i.desc)}</span>` : ""}</li>`).join("")}</ul></div>`).join("");
+  // Agenda: cada evento es un afiche con un estilo distinto
+  const H = "heavy text-black text-[1.45rem] sm:text-4xl";
+  const ESTILOS = {
+    azul:     { bg: "bg-[var(--azul)]", tit: H, txt: "text-white" },
+    violeta:  { bg: "bg-[var(--violeta)]", tit: H, txt: "text-white" },
+    coral:    { bg: "bg-[var(--coral)]", tit: H, txt: "text-black" },
+    papel:    { bg: "bg-[var(--papel)] puntos", tit: H, txt: "text-black" },
+    amarillo: { bg: "bg-[var(--amarillo)]", tit: H, txt: "text-black" },
+    rayas:    { bg: "rayas-v", tit: H + " bg-[var(--naranjo)] px-2 inline chip", txt: "text-white bg-black px-1 inline chip", fecha: "bg-[var(--papel)] px-1.5 self-start" },
+    serif:    { bg: "bg-[#BFE3F5]", tit: "serif text-[#5b0f14] text-[1.2rem] sm:text-3xl leading-[1.05]", txt: "text-[#5b0f14]" },
+    mano:     { bg: "bg-[#FBF6E6]", tit: "mano text-[var(--azul)] text-[1.9rem] sm:text-5xl leading-[.9]", txt: "text-black" }
+  };
+  $("#afiches").innerHTML = N.agenda.map(a => {
+    const s = ESTILOS[a.estilo] || ESTILOS.papel;
+    return `<article class="afiche ${s.bg} border-2 border-black p-3.5 sm:p-5 flex flex-col justify-between">
+      <p class="mono font-bold text-base sm:text-3xl leading-tight ${s.fecha || ""}">${esc(a.fecha)}</p>
+      <div><h3 class="${s.tit}">${esc(a.titulo)}</h3>
+      ${a.texto ? `<p class="mono text-[10px] sm:text-[11px] uppercase mt-3 ${s.txt}">${esc(a.texto)}</p>` : ""}</div></article>`;
+  }).join("");
+  // Pedidos
+  const P = N.pedidos;
+  $("#ped-titulo").textContent = P.titulo; $("#ped-texto").textContent = P.texto;
+  $("#ped-bullets").innerHTML = (P.bullets || []).map(b => `<li>→ ${esc(b)}</li>`).join("");
+  $("#ped-opciones").innerHTML = P.opciones.map(o => `<option>${esc(o)}</option>`).join("");
+  $("#ped-detalle").placeholder = P.detalle || "Detalle";
+  const contacto = msg => N.whatsapp ? `https://wa.me/${N.whatsapp}?text=${encodeURIComponent(msg)}`
+    : N.email ? `mailto:${N.email}?subject=${encodeURIComponent("Pedido desde la web")}&body=${encodeURIComponent(msg)}`
+    : N.telefono ? `tel:${N.telefono.replace(/\s/g, "")}` : (N.instagram || "#");
+  const canal = N.whatsapp ? "WhatsApp" : N.email ? "email" : N.telefono ? "teléfono" : "Instagram";
+  $("#ped-boton").textContent = `Enviar pedido por ${canal}`;
+  const bc = $("#btn-contacto");
+  if (N.whatsapp || N.email || N.telefono) { bc.href = contacto("Hola! Quería hacer una consulta"); bc.textContent = N.whatsapp ? "WhatsApp" : N.email ? "Escríbenos" : "Llámanos"; }
+  else bc.style.display = "none";
+  $("#form-pedido").onsubmit = e => {
+    e.preventDefault();
+    const lines = [...new FormData(e.target)].filter(([, v]) => v).map(([k, v]) => `• ${k}: ${v}`);
+    window.open(contacto(`Hola ${N.nombre}! ${P.saludo}\n` + lines.join("\n")), "_blank");
+  };
+})();
+</script>
+</body>
+</html>
